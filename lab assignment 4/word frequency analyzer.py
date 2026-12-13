@@ -37,6 +37,8 @@ class wordAnalyzer:
                 self.word_count[word] += 1
             else:
                 self.word_count[word] = 1
+
+        return self.word_count
     
     #function to get the number of words in the text
     def get_word_count(self):
@@ -62,4 +64,10 @@ class wordAnalyzer:
             return None
         return min(self.word_count, key=self.word_count.get)
 
-    
+
+
+myword = wordAnalyzer("This is a sample text. This text is for testing the word frequency analyzer. The word frequency analyzer will count the frequency of each word in this text.")
+print(myword.analyze())
+print("Total number of words:", myword.get_word_count())
+print("Total number of unique words:", myword.get_unique_word_count())
+print(myword.get_word_frequency("is"))
