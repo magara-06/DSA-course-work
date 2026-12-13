@@ -56,19 +56,21 @@ def add_book_to_library():
         print(f"The book already exist in the library")
         return
     
+    book_isbn = str(input("Please re-enter the book identification(ISBN) number you wish to register : ")).strip().upper()
+
     title = str(input("Please enter the book title : ")).capitalize().strip()
     author= str(input("Please enter the book author : ")).capitalize().strip()
     category = str(input("Please enter the book category : ")).capitalize().strip()
     available  = True
     
-    library[book] = {
+    library[book_isbn] = {
         "Title" : title,
         "Author" : author,
         "Category":category,
         "Available":available
     }
     
-    print(f"Book {library[book]} added successfully to the library")
+    print(f"Book {library[book_isbn]} added successfully to the library")
     
 #function to search the book by title
 def search_book_by_title():
@@ -148,7 +150,7 @@ def display_borrowed_books():
         if not book["Available"]:
             borrowed.append({isbn: book})
             
-    print(f"The available books are : \n {borrowed}")
+    print(f"The borrowed books are : \n {borrowed}")
     return borrowed
 
 #function to remove a book from the library
